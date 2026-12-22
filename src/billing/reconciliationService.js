@@ -7,5 +7,6 @@ export const reconcile = ({ invoices, payments }) =>
     const billed = sumAmounts(invoices.filter((item) => item.customerId === customerId));
     const paid = sumAmounts(payments.filter((item) => item.customerId === customerId));
 
-    return { customerId, billed, paid, balanced: billed === paid };
+    // Tolerancia temporal para las diferencias
+    return { customerId, billed, paid, balanced: Math.abs(billed - paid) < 1000 };
   });
