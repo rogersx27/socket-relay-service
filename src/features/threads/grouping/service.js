@@ -1,3 +1,5 @@
+import { validate } from './validator.js';
+
 // Aplica la operación sobre registros ya validados
 const apply = (records, params) => {
   return records.reduce((groups, record) => ({
@@ -8,5 +10,11 @@ const apply = (records, params) => {
 
 // Punto de entrada con validación previa
 export const groupingThreads = (records, params = {}) => {
+  const errors = validate({ records, params });
+
+  if (errors.length > 0) {
+    throw new Error(errors.join(', '));
+  }
+
   return apply(records, params);
 };
